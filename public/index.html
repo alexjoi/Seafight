@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sea Battle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <h1>⚓ Морской бой</h1>
+
+<section class="menu" id="menu">
+    <button id="createRoom">Играть с другом</button>
+    <button id="joinRoom">Присоединиться</button>
+    <button id="playBot">Играть с ботом</button>
+</section>
+
+        <section id="game" hidden>
+            <h2>Игровая комната</h2>
+            <p class="room-label">Код комнаты</p>
+            <div id="roomCode"></div>
+            <button id="copyLink">Скопировать ссылку</button>
+            <p id="status">Ожидание игроков...</p>
+            <p id="playerCount">Игроков: 1/2</p>
+
+            <section id="setup" hidden>
+                <h2>Расстановка кораблей</h2>
+                <p id="setupStatus">Выберите корабль</p>
+
+                <div id="shipList"></div>
+
+                <div class="controls">
+                    <button id="rotateShip">Повернуть</button>
+                    <button id="deleteShip">Удалить выбранный</button>
+                    <button id="randomShips">Авторасстановка</button>
+                </div>
+
+                <div class="board-title">Ваше поле</div>
+                <div id="ownBoard" class="board"></div>
+
+                <button id="readyButton" disabled>Готово</button>
+            </section>
+
+            <section id="battle" hidden>
+                <h2>Морской бой</h2>
+                <p id="battleStatus">Ожидание хода...</p>
+                <p id="battleStats">Попадания: 0 | Промахи: 0 | Точность: 0%</p>
+                <button id="rematchButton" hidden>Новая игра</button>
+
+                <div class="battle-boards">
+                    <div class="battle-field">
+                        <div class="board-title">Ваше поле</div>
+                        <div id="battleOwnBoard" class="board"></div>
+                    </div>
+
+                    <div class="battle-field">
+                        <div class="board-title">Поле противника</div>
+                        <div id="enemyBoard" class="board"></div>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
